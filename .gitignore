@@ -1,0 +1,18 @@
+# Environments
+venv/
+env/
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Data & Logs
+data/*.json
+!data/.keep
+logs/*.log
+!logs/.keep
+uploads/*
+!uploads/.keep
+
+# System
+.DS_Store
