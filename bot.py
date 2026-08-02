@@ -9,12 +9,14 @@ import os
 LOG_DIR = os.path.join(os.path.dirname(__file__), "logs")
 os.makedirs(LOG_DIR, exist_ok=True)
 
+import sys
+
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
     handlers=[
-        logging.FileHandler(os.path.join(LOG_DIR, "bot.log")),
-        logging.StreamHandler()
+        logging.FileHandler(os.path.join(LOG_DIR, "bot.log"), encoding="utf-8"),
+        logging.StreamHandler(stream=open(sys.stdout.fileno(), mode='w', encoding='utf-8', closefd=False))
     ]
 )
 logger = logging.getLogger(__name__)

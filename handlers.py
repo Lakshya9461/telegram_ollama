@@ -281,8 +281,8 @@ async def document_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if mode == "unsupported":
         await status_msg.edit_text(
-            f"📁 Saved `{escape_markdown(file_name)}` \({file_size_mb:.2f} MB\)\n"
-            f"⚠️ This file type cannot be read directly\. Send me a message and I'll help you another way\.",
+            f"📁 Saved `{escape_markdown(file_name)}` \\({file_size_mb:.2f} MB\\)\n"
+            f"⚠️ This file type cannot be read directly\\. Send me a message and I'll help you another way\\.",
             parse_mode=constants.ParseMode.MARKDOWN_V2,
         )
         return
@@ -292,7 +292,7 @@ async def document_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     user_data = await storage.get_user(user_id)
-    await status_msg.edit_text("🤖 Analysing file…", parse_mode=constants.ParseMode.MARKDOWN_V2)
+    await status_msg.edit_text("🤖 Analysing file...")
     await update.message.chat.send_action(action=constants.ChatAction.TYPING)
 
     if mode == "image":
@@ -365,7 +365,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     tools = plugin_manager.get_all_tools_formatted()
     
-    reply_msg = await update.message.reply_text("🤖 Thinking...", parse_mode=constants.ParseMode.MARKDOWN_V2)
+    reply_msg = await update.message.reply_text("🤖 Thinking...")
     
     # We will use sync (non-streaming) for the agent loop to make tool parsing reliable.
     # In a full implementation, we'd parse stream chunks.
@@ -385,7 +385,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         messages.append(message)
         
         if "tool_calls" in message and message["tool_calls"]:
-            await reply_msg.edit_text("🔧 Executing tools...", parse_mode=constants.ParseMode.MARKDOWN_V2)
+            await reply_msg.edit_text("🔧 Executing tools...")
             
             for tool_call in message["tool_calls"]:
                 func = tool_call.get("function", {})
