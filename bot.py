@@ -3,12 +3,17 @@ from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQu
 from config import BOT_TOKEN
 import handlers
 
+import os
+
 # Configure logging
+LOG_DIR = os.path.join(os.path.dirname(__file__), "logs")
+os.makedirs(LOG_DIR, exist_ok=True)
+
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
     handlers=[
-        logging.FileHandler("logs/bot.log"),
+        logging.FileHandler(os.path.join(LOG_DIR, "bot.log")),
         logging.StreamHandler()
     ]
 )
